@@ -13,64 +13,16 @@ if (fs.existsSync(userMapPath)) {
   userMap = JSON.parse(fs.readFileSync(userMapPath, 'utf8'));
 }
 
-const days = ['day1', 'day2', 'day3', 'day4', 'day5', 'day6', 'day7', 'day8', 'day9', 'day10', 'day11', 'day12', 'day13', 'day14', 'day15', 'day16', 'day17', 'day18', 'day19', 'day20', 'day21', 'day22', 'day23', 'day24', 'day25', 'day26', 'day27', 'day28', 'day29', 'day30', 'day31', 'day32', 'day33', 'day34', 'day35', 'day36', 'day37', 'day38', 'day39', 'day40', 'day41', 'day42', 'day43', 'day44', 'day45', 'day46', 'day47', 'day48', 'day49', 'day50', 'day51', 'day52', 'day53', 'day54', 'day55'];
-const dates = {
-  day1: '01/09/2026',
-  day2: '02/09/2026',
-  day3: '03/09/2026',
-  day4: '04/09/2026',
-  day5: '05/09/2026',
-  day6: '06/09/2026',
-  day7: '07/09/2026',
-  day8: '08/09/2026',
-  day9: '09/09/2026',
-  day10: '10/09/2026',
-  day11: '11/09/2026',
-  day12: '12/09/2026',
-  day13: '13/09/2026',
-  day14: '14/09/2026',
-  day15: '15/09/2026',
-  day16: '16/09/2026',
-  day17: '17/09/2026',
-  day18: '18/09/2026',
-  day19: '19/09/2026',
-  day20: '20/09/2026',
-  day21: '21/09/2026',
-  day22: '22/09/2026',
-  day23: '23/09/2026',
-  day24: '24/09/2026',
-  day25: '25/09/2026',
-  day26: '26/09/2026',
-  day27: '27/09/2026',
-  day28: '28/09/2026',
-  day29: '29/09/2026',
-  day30: '30/09/2026',
-  day31: '01/10/2026',
-  day32: '02/10/2026',
-  day33: '03/10/2026',
-  day34: '04/10/2026',
-  day35: '05/10/2026',
-  day36: '06/10/2026',
-  day37: '07/10/2026',
-  day38: '08/10/2026',
-  day39: '09/10/2026',
-  day40: '10/10/2026',
-  day41: '11/10/2026',
-  day42: '12/10/2026',
-  day43: '13/10/2026',
-  day44: '14/10/2026',
-  day45: '15/10/2026',
-  day46: '16/10/2026',
-  day47: '17/10/2026',
-  day48: '18/10/2026',
-  day49: '19/10/2026',
-  day50: '20/10/2026',
-  day51: '21/10/2026',
-  day52: '22/10/2026',
-  day53: '23/10/2026',
-  day54: '24/10/2026',
-  day55: '25/10/2026'
-};
+const dayKeys = Object.keys(raw).filter((k) => /^day\d+$/.test(k));
+const days = dayKeys.sort((a, b) => Number(a.slice(3)) - Number(b.slice(3)));
+
+const START = new Date('2026-09-01T00:00:00+07:00');
+const dayDate = (key) => new Intl.DateTimeFormat('vi-VN', {
+  timeZone: 'Asia/Ho_Chi_Minh', day: '2-digit', month: '2-digit', year: 'numeric'
+}).format(new Date(START.getTime() + (Number(key.slice(3)) - 1) * 86400000));
+const dates = Object.fromEntries(days.map((k) => [k, dayDate(k)]));
+const lastDayLabel = days.length ? `Day ${Number(days.at(-1).slice(3))}` : 'Day 0';
+
 
 const userAgg = {};
 const singleDayRecords = [];
@@ -210,7 +162,7 @@ for (const r of singleDayRecords) {
 
 const statsData = {
   meta: {
-    title: 'Thống Kê Anki Challenge 11 (Day 1 - Day 55)',
+    title: `Thống Kê Anki Challenge 11 (Day 1 - ${lastDayLabel})`,
     generatedAt: new Date().toISOString(),
     daysAvailable: days.map(d => d.toUpperCase().replace('DAY', 'Day '))
   },
