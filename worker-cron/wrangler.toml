@@ -1,0 +1,7 @@
+name = "ac11-daily-thread"
+main = "index.mjs"
+compatibility_date = "2026-12-01"
+
+# 00:01 Asia/Ho_Chi_Minh — tạm thay GitHub Actions cron cho mấy ngày cuối AC11
+[triggers]
+crons = ["1 17 * * *"]
