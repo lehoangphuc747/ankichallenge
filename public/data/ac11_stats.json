@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "Thống Kê Anki Challenge 11 (Day 1 - Day 93)",
-    "generatedAt": "2026-12-03T16:01:24.343Z",
+    "title": "Thống Kê Anki Challenge 11 (Day 1 - Day 95)",
+    "generatedAt": "2026-12-05T12:43:32.763Z",
     "daysAvailable": [
       "Day 1",
       "Day 2",
@@ -95,12 +95,14 @@
       "Day 90",
       "Day 91",
       "Day 92",
-      "Day 93"
+      "Day 93",
+      "Day 94",
+      "Day 95"
     ]
   },
   "kpi": {
-    "totalCards": 337745,
-    "totalCheckins": 1294,
+    "totalCards": 340033,
+    "totalCheckins": 1304,
     "uniqueUsers": 48,
     "maxSingleDayCards": 4374,
     "topSingleUser": "Ethan NP",
@@ -109,8 +111,8 @@
   },
   "deckCategories": {
     "japanese": 287,
-    "english": 106,
-    "medical": 844,
+    "english": 108,
+    "medical": 852,
     "other": 57
   },
   "dailySummary": [
@@ -17958,6 +17960,158 @@
           "imageDesc": ""
         }
       ]
+    },
+    {
+      "day": "day94",
+      "dayLabel": "Day 94",
+      "date": "03/12/2026",
+      "totalCards": 1207,
+      "totalUsers": 5,
+      "totalMinutes": 151,
+      "avgCardsPerUser": 241,
+      "records": [
+        {
+          "id": "1578114705849851916",
+          "discordId": "1578114705849851916",
+          "day": "day94",
+          "date": "03/12/2026",
+          "user": "themink4550",
+          "cards": 517,
+          "minutes": 79.54,
+          "streak": null,
+          "deck": null,
+          "detail": "Studied 517 cards in 79.54 minutes today (9.23s/card).",
+          "imageDesc": ""
+        },
+        {
+          "id": "1578080400113143889",
+          "discordId": "1578080400113143889",
+          "day": "day94",
+          "date": "03/12/2026",
+          "user": "phuongphuong01284",
+          "cards": 359,
+          "minutes": 44.82,
+          "streak": null,
+          "deck": null,
+          "detail": "Studied 359 cards in 44.82 minutes today (7.49s/card).",
+          "imageDesc": ""
+        },
+        {
+          "id": "1578164981126664335",
+          "discordId": "1578164981126664335",
+          "day": "day94",
+          "date": "03/12/2026",
+          "user": "tram_1601",
+          "cards": 194,
+          "minutes": 7.1,
+          "streak": null,
+          "deck": null,
+          "detail": "Đã học 194 thẻ trong 7,1 phút hôm nay (2,2 giây/thẻ).",
+          "imageDesc": ""
+        },
+        {
+          "id": "1578391668724338698",
+          "discordId": "1578391668724338698",
+          "day": "day94",
+          "date": "03/12/2026",
+          "user": "_minhmayman",
+          "cards": 83,
+          "minutes": 19.6,
+          "streak": null,
+          "deck": null,
+          "detail": "STUDIED 83 cards / TIME 19.6 min, deck Die Trying!!!.",
+          "imageDesc": ""
+        },
+        {
+          "id": "1578478924294524978",
+          "discordId": "1578478924294524978",
+          "day": "day94",
+          "date": "03/12/2026",
+          "user": "vy_tranha",
+          "cards": 54,
+          "minutes": 0,
+          "streak": null,
+          "deck": null,
+          "detail": "Tooltip Thứ Năm 03/12/2026: 54 thẻ ôn tập; ảnh không ghi phút.",
+          "imageDesc": ""
+        }
+      ]
+    },
+    {
+      "day": "day95",
+      "dayLabel": "Day 95",
+      "date": "04/12/2026",
+      "totalCards": 1081,
+      "totalUsers": 5,
+      "totalMinutes": 130,
+      "avgCardsPerUser": 216,
+      "records": [
+        {
+          "id": "1578477501552926802",
+          "discordId": "1578477501552926802",
+          "day": "day95",
+          "date": "04/12/2026",
+          "user": "themink4550",
+          "cards": 344,
+          "minutes": 64.74,
+          "streak": null,
+          "deck": null,
+          "detail": "Studied 344 cards in 64.74 minutes today (11.29s/card).",
+          "imageDesc": ""
+        },
+        {
+          "id": "1578330007053533280",
+          "discordId": "1578330007053533280",
+          "day": "day95",
+          "date": "04/12/2026",
+          "user": "phuongphuong01284",
+          "cards": 340,
+          "minutes": 50.41,
+          "streak": null,
+          "deck": null,
+          "detail": "Đã học 340 thẻ trong 50,41 phút hôm nay (8,9 giây/thẻ).",
+          "imageDesc": ""
+        },
+        {
+          "id": "1578170815193550878",
+          "discordId": "1578170815193550878",
+          "day": "day95",
+          "date": "04/12/2026",
+          "user": "tram_1601",
+          "cards": 189,
+          "minutes": 3.7,
+          "streak": null,
+          "deck": null,
+          "detail": "Đã học 189 thẻ trong 3,7 phút hôm nay (1,17 giây/thẻ).",
+          "imageDesc": ""
+        },
+        {
+          "id": "1578479022642434180",
+          "discordId": "1578479022642434180",
+          "day": "day95",
+          "date": "04/12/2026",
+          "user": "vy_tranha",
+          "cards": 109,
+          "minutes": 0,
+          "streak": null,
+          "deck": null,
+          "detail": "Tooltip Thứ Sáu 04/12/2026: 109 thẻ ôn tập; ảnh không ghi phút.",
+          "imageDesc": ""
+        },
+        {
+          "id": "1578399448328052796",
+          "discordId": "1578399448328052796",
+          "day": "day95",
+          "date": "04/12/2026",
+          "user": "_minhmayman",
+          "cards": 99,
+          "minutes": 11.38,
+          "streak": null,
+          "deck": null,
+          "detail": "今日は99枚のカードを11.38分で学習しています (6.9 秒/枚).",
+          "imageDesc": ""
+        }
+      ]
     }
   ],
   "userRankings": [
@@ -18461,9 +18615,9 @@
     {
       "user": "phuongphuong01284",
       "discordId": "1569704817436139561",
-      "totalCards": 11508,
-      "daysCount": 25,
-      "totalMinutes": 732.74,
+      "totalCards": 12207,
+      "daysCount": 27,
+      "totalMinutes": 827.97,
       "maxStreak": 0,
       "maxSingleDay": 949,
       "daysJoined": [
@@ -18491,7 +18645,9 @@
         "day90",
         "day91",
         "day92",
-        "day93"
+        "day93",
+        "day94",
+        "day95"
       ],
       "decks": [
         "Money and shopping",
@@ -18500,7 +18656,46 @@
         "Entertainment",
         "Refold Inglés-mil"
       ],
-      "avgMinutesPerDay": 29.3
+      "avgMinutesPerDay": 30.7
+    },
+    {
+      "user": "themink4550",
+      "discordId": "1569408610826584106",
+      "totalCards": 12111,
+      "daysCount": 26,
+      "totalMinutes": 1419.1599999999999,
+      "maxStreak": 0,
+      "maxSingleDay": 813,
+      "daysJoined": [
+        "day70",
+        "day71",
+        "day72",
+        "day73",
+        "day74",
+        "day75",
+        "day76",
+        "day77",
+        "day78",
+        "day79",
+        "day80",
+        "day81",
+        "day82",
+        "day83",
+        "day84",
+        "day85",
+        "day86",
+        "day87",
+        "day88",
+        "day89",
+        "day90",
+        "day91",
+        "day92",
+        "day93",
+        "day94",
+        "day95"
+      ],
+      "decks": [],
+      "avgMinutesPerDay": 54.6
     },
     {
       "user": "PhươngPhương",
@@ -18579,43 +18774,6 @@
         "DESTINATION B2::22. Money and shopping"
       ],
       "avgMinutesPerDay": 25.9
-    },
-    {
-      "user": "themink4550",
-      "discordId": "1569408610826584106",
-      "totalCards": 11250,
-      "daysCount": 24,
-      "totalMinutes": 1274.8799999999999,
-      "maxStreak": 0,
-      "maxSingleDay": 813,
-      "daysJoined": [
-        "day70",
-        "day71",
-        "day72",
-        "day73",
-        "day74",
-        "day75",
-        "day76",
-        "day77",
-        "day78",
-        "day79",
-        "day80",
-        "day81",
-        "day82",
-        "day83",
-        "day84",
-        "day85",
-        "day86",
-        "day87",
-        "day88",
-        "day89",
-        "day90",
-        "day91",
-        "day92",
-        "day93"
-      ],
-      "decks": [],
-      "avgMinutesPerDay": 53.1
     },
     {
       "user": "Minh may mắn",
@@ -18904,6 +19062,44 @@
       "avgMinutesPerDay": 29.4
     },
     {
+      "user": "tram_1601",
+      "discordId": "1569510877869379764",
+      "totalCards": 5632,
+      "daysCount": 25,
+      "totalMinutes": 162.02999999999997,
+      "maxStreak": 0,
+      "maxSingleDay": 357,
+      "daysJoined": [
+        "day71",
+        "day72",
+        "day73",
+        "day74",
+        "day75",
+        "day76",
+        "day77",
+        "day78",
+        "day79",
+        "day80",
+        "day81",
+        "day82",
+        "day83",
+        "day84",
+        "day85",
+        "day86",
+        "day87",
+        "day88",
+        "day89",
+        "day90",
+        "day91",
+        "day92",
+        "day93",
+        "day94",
+        "day95"
+      ],
+      "decks": [],
+      "avgMinutesPerDay": 6.5
+    },
+    {
       "user": "TaiTran",
       "discordId": "1424374539177164861",
       "totalCards": 5602,
@@ -18954,42 +19150,6 @@
         "FOCUS"
       ],
       "avgMinutesPerDay": 15.3
-    },
-    {
-      "user": "tram_1601",
-      "discordId": "1569510877869379764",
-      "totalCards": 5249,
-      "daysCount": 23,
-      "totalMinutes": 151.23,
-      "maxStreak": 0,
-      "maxSingleDay": 357,
-      "daysJoined": [
-        "day71",
-        "day72",
-        "day73",
-        "day74",
-        "day75",
-        "day76",
-        "day77",
-        "day78",
-        "day79",
-        "day80",
-        "day81",
-        "day82",
-        "day83",
-        "day84",
-        "day85",
-        "day86",
-        "day87",
-        "day88",
-        "day89",
-        "day90",
-        "day91",
-        "day92",
-        "day93"
-      ],
-      "decks": [],
-      "avgMinutesPerDay": 6.6
     },
     {
       "user": "Hhoopj",
@@ -19235,6 +19395,48 @@
       "avgMinutesPerDay": 0
     },
     {
+      "user": "_minhmayman",
+      "discordId": "1569728466239098993",
+      "totalCards": 3016,
+      "daysCount": 25,
+      "totalMinutes": 829.28,
+      "maxStreak": 114,
+      "maxSingleDay": 642,
+      "daysJoined": [
+        "day71",
+        "day72",
+        "day73",
+        "day74",
+        "day75",
+        "day76",
+        "day77",
+        "day78",
+        "day79",
+        "day80",
+        "day81",
+        "day82",
+        "day83",
+        "day84",
+        "day85",
+        "day86",
+        "day87",
+        "day88",
+        "day89",
+        "day90",
+        "day91",
+        "day92",
+        "day93",
+        "day94",
+        "day95"
+      ],
+      "decks": [
+        "Từ N2",
+        "2220 Hán Tự JLPT N5-N1",
+        "Die Trying!!!"
+      ],
+      "avgMinutesPerDay": 33.2
+    },
+    {
       "user": "Serene Flow",
       "discordId": "1393440400038957157",
       "totalCards": 2876,
@@ -19293,50 +19495,10 @@
       "avgMinutesPerDay": 9.2
     },
     {
-      "user": "_minhmayman",
-      "discordId": "1569728466239098993",
-      "totalCards": 2834,
-      "daysCount": 23,
-      "totalMinutes": 798.3,
-      "maxStreak": 114,
-      "maxSingleDay": 642,
-      "daysJoined": [
-        "day71",
-        "day72",
-        "day73",
-        "day74",
-        "day75",
-        "day76",
-        "day77",
-        "day78",
-        "day79",
-        "day80",
-        "day81",
-        "day82",
-        "day83",
-        "day84",
-        "day85",
-        "day86",
-        "day87",
-        "day88",
-        "day89",
-        "day90",
-        "day91",
-        "day92",
-        "day93"
-      ],
-      "decks": [
-        "Từ N2",
-        "2220 Hán Tự JLPT N5-N1",
-        "Die Trying!!!"
-      ],
-      "avgMinutesPerDay": 34.7
-    },
-    {
       "user": "vy_tranha",
       "discordId": "1573607127380131900",
-      "totalCards": 2619,
-      "daysCount": 15,
+      "totalCards": 2782,
+      "daysCount": 17,
       "totalMinutes": 0,
       "maxStreak": 0,
       "maxSingleDay": 412,
@@ -19355,7 +19517,9 @@
         "day79",
         "day80",
         "day81",
-        "day82"
+        "day82",
+        "day94",
+        "day95"
       ],
       "decks": [
         "1 Chinese (HSK9)::Từ vựng::HSK7-9::HSK7-9 (1-1000)",
