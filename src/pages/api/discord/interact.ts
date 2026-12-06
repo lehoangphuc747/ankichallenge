@@ -269,6 +269,31 @@ function parseDateFromThreadName(name?: string): string | null {
   return null;
 }
 
+async function getMergedRecords(env: any, challengeId: number, requestUrl: string): Promise<Record<string, Record<string, boolean>>> {
+  let records: Record<string, Record<string, boolean>> = {};
+  if (env.DB) {
+    try {
+      records = await getRecordsFromDB(env.DB, challengeId);
+    } catch (e) {
+      console.warn('[discord/interact] D1 getRecordsFromDB failed:', e);
+      records = {};
+    }
+  }
+  try {
+    const kvKey = KV_RECORDS[challengeId] || 'records_11';
+    const kvRecords = await getFromKV<any>(env, kvKey, requestUrl);
+    if (kvRecords && typeof kvRecords === 'object') {
+      for (const [date, uMap] of Object.entries(kvRecords)) {
+        if (!records[date]) records[date] = {};
+        for (const [uid, val] of Object.entries((uMap as any) || {})) {
+          if (val) records[date][uid] = true;
+        }
+      }
+    }
+  } catch (_) {}
+  return records;
+}
+
 async function handleCheckin(interaction: any, env: any, requestUrl: string): Promise<void> {
   // Option date - tùy chọn: bỏ trống thì lấy ngày của thread, ngoài thread thì lấy hôm nay (VN)
   // Chạy khi bấm nút xác nhận: option của lệnh nằm trong custom_id (xem checkinPrompt)
@@ -452,7 +477,6 @@ async function handleCheckin(interaction: any, env: any, requestUrl: string): Pr
         allUsers = dbUsers.data;
         const challenges = await getChallengesFromDB(env.DB);
         challenge = challenges[String(latestCid)] || { name: `Anki Challenge #${latestCid}`, start: '2026-01-01', end: '2026-12-31' };
-        records = await getRecordsFromDB(env.DB, latestCid);
       } catch (e) {
         console.warn('[discord/interact] D1 stats read failed, fallback to KV:', e);
         allUsers = [];
@@ -464,9 +488,9 @@ async function handleCheckin(interaction: any, env: any, requestUrl: string): Pr
       allUsers = Array.isArray(usersData?.data) ? usersData.data : [];
       const challenges = await getFromKV<any>(env, 'challenges', requestUrl) || {};
       challenge = challenges[String(latestCid)] || { name: `Anki Challenge #${latestCid}`, start: '2026-01-01', end: '2026-12-31' };
-      const kvKey = KV_RECORDS[latestCid] || 'records_11';
-      records = await getFromKV<any>(env, kvKey, requestUrl) || {};
     }
+
+    records = await getMergedRecords(env, latestCid, requestUrl);
 
     const enrolled = allUsers.filter((u: any) => (u.challengeIds || []).includes(latestCid) && (latestCid !== 4 || u.ac11Approved === true));
     const dateRanges = { [latestCid]: { start: challenge.start, end: challenge.end } };
@@ -525,7 +549,6 @@ async function handlePing(interaction: any, env: any, requestUrl: string): Promi
   const latestCid = 4;
 
   let userList: any[] = [];
-  let records: Record<string, Record<string, boolean>> = {};
   let challenge: any = null;
   if (env.DB) {
     try {
@@ -533,7 +556,6 @@ async function handlePing(interaction: any, env: any, requestUrl: string): Promi
       userList = dbUsers.data;
       const challenges = await getChallengesFromDB(env.DB);
       challenge = challenges[String(latestCid)] || { name: `Anki Challenge 11`, start: '2026-09-01', end: '2026-12-09' };
-      records = await getRecordsFromDB(env.DB, latestCid);
     } catch (e) {
       console.warn('[discord/ping] D1 failed, fallback to KV:', e);
       userList = [];
@@ -544,9 +566,9 @@ async function handlePing(interaction: any, env: any, requestUrl: string): Promi
     userList = Array.isArray(usersData?.data) ? usersData.data : [];
     const challenges = await getFromKV<any>(env, 'challenges', requestUrl) || {};
     challenge = challenges[String(latestCid)] || { name: `Anki Challenge 11`, start: '2026-09-01', end: '2026-12-09' };
-    const kvKey = KV_RECORDS[latestCid] || 'records_11';
-    records = await getFromKV<any>(env, kvKey, requestUrl) || {};
   }
+
+  const records = await getMergedRecords(env, latestCid, requestUrl);
 
   // Chỉ ping 33 người đã được duyệt AC11 (Còn 98 ngày • 33 thành viên), không phải 54 người đăng ký
   const enrolled = userList.filter((u: any) => (u.challengeIds || []).includes(latestCid) && u.discordId && u.ac11Approved === true);
@@ -638,19 +660,7 @@ async function handleRank(interaction: any, env: any, requestUrl: string): Promi
     totalDays: 100,
   };
 
-  let records: Record<string, Record<string, boolean>> = {};
-  if (env.DB) {
-    try {
-      records = await getRecordsFromDB(env.DB, latestCid);
-    } catch (e) {
-      console.warn('[discord/rank] D1 getRecordsFromDB failed, fallback to KV:', e);
-      records = {};
-    }
-  }
-  if (!records || Object.keys(records).length === 0) {
-    const kvKey = KV_RECORDS[latestCid] || 'records_11';
-    records = await getFromKV<any>(env, kvKey, requestUrl) || {};
-  }
+  const records = await getMergedRecords(env, latestCid, requestUrl);
 
   const enrolledUsers = userList.filter((u: any) => (u.challengeIds || []).includes(latestCid) && (latestCid !== 4 || u.ac11Approved === true));
   const dateRanges = { [latestCid]: { start: challenge.start, end: challenge.end } };

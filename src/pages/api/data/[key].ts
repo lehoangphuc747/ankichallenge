@@ -51,6 +51,21 @@ export const GET: APIRoute = async ({ params, request, locals }) => {
         } else if (key === 'login_history') {
           data = await getLoginHistoryFromDB(env.DB);
         }
+
+        // Hợp nhất (merge) dữ liệu từ KV nếu có bản ghi fallback mà D1 chưa kịp có
+        if (key.startsWith('records_') && data && typeof data === 'object') {
+          try {
+            const kvRecords = await getFromKV<Record<string, Record<string, boolean>>>(env, key, request.url);
+            if (kvRecords && typeof kvRecords === 'object') {
+              for (const [date, uMap] of Object.entries(kvRecords)) {
+                if (!data[date]) data[date] = {};
+                for (const [uid, val] of Object.entries(uMap || {})) {
+                  if (val) data[date][uid] = true;
+                }
+              }
+            }
+          } catch (_) {}
+        }
       } catch (d1Err) {
         console.warn(`[api/data/${key}] D1 failed, falling back to KV:`, d1Err);
         data = null;
